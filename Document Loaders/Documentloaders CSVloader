@@ -1,0 +1,21 @@
+from langchain_community.document_loaders.csv_loader import CSVLoader
+
+loader = CSVLoader(
+    file_path="/Users/oblivious/rag/text data",
+    csv_args={
+        "delimiter": ",",   #指定分隔符为逗号
+        "quotechar":'"',   #指定引用字符为双引号
+        "fieldnames":['a','b','c']  #指定字段名列表，如果CSV文件没有标题行，可以使用这个参数来指定字段名
+        },  #指定分隔符为逗号
+    encoding="utf-8"           #指定编码为utf-8
+)
+
+#批量加载   .load方法返回一个Document对象列表，每个Document对象包含一个文本块和相关的元数据。
+# documents = loader.load()
+
+
+#懒加载   .lazy_load方法返回一个生成器对象，可以逐个加载文档，适用于处理大型文件或需要节省内存的情况。
+for document in loader.lazy_load():
+    print(document)
+
+

@@ -1,0 +1,107 @@
+import json
+import os
+from typing import Sequence, Union
+
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.chat_history import BaseChatMessageHistory
+from langchain_core.messages import BaseMessage, SystemMessage, message_to_dict, messages_from_dict
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder, PromptTemplate
+from langchain_core.runnables import RunnableWithMessageHistory
+
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+model = ChatTongyi(model="qwen3-max")
+
+summary_prompt = PromptTemplate.from_template(
+    "当前对话摘要：{summary}\n新对话内容:{new_messages}\n\n请从以上内容中提取关键事实和用户意图,生成更完整的对话摘要,保留对后续对话有帮助的关键信息。"
+)
+summary_chain = summary_prompt | model | StrOutputParser()
+
+
+class FileChatMessageHistory(BaseChatMessageHistory):
+    def __init__(self, session_id: str, storage_path: str):
+        self.session_id = session_id
+        self.storage_path = storage_path
+        self.file_path = os.path.join(self.storage_path, self.session_id)
+        self.summary_path = self.file_path + ".summary"
+
+        os.makedirs(self.storage_path, exist_ok=True)
+
+    def _message_list_to_text(self, messages: Sequence[BaseMessage]) -> str:
+        lines = []
+        for msg in messages:
+            role = getattr(msg, "type", None) or getattr(msg, "role", None) or "message"
+            content = getattr(msg, "content", "")
+            lines.append(f"[{role}] {content}")
+        return "\n".join(lines)
+
+    def _load_summary(self) -> str:
+        if not os.path.exists(self.summary_path):
+            return ""
+        with open(self.summary_path, "r", encoding="utf-8") as f:
+            return f.read().strip()
+
+    def _save_summary(self, summary: str) -> None:
+        with open(self.summary_path, "w", encoding="utf-8") as f:
+            f.write(summary.strip())
+
+    def add_message(self, message: Sequence[BaseMessage] | BaseMessage) -> None:
+        if isinstance(message, BaseMessage):
+            new_messages = [message]
+        else:
+            new_messages = list(message)
+
+        new_text = self._message_list_to_text(new_messages)
+        current_summary = self._load_summary()
+
+        summary_input = {
+            "summary": current_summary,
+            "new_messages": new_text,
+        }
+        new_summary = summary_chain.invoke(summary_input)
+        self._save_summary(new_summary)
+
+    @property
+    def messages(self) -> list[BaseMessage]:
+        summary_text = self._load_summary()
+        if not summary_text:
+            return []
+        return [SystemMessage(content=f"对话摘要：{summary_text}")]
+
+    def clear(self) -> None:
+        if os.path.exists(self.file_path):
+            os.remove(self.file_path)
+        if os.path.exists(self.summary_path):
+            os.remove(self.summary_path)
+
+
+def print_prompt(full_prompt):
+    print("=" * 20, full_prompt.to_string(), "=" * 20)
+    return full_prompt
+
+prompt = ChatPromptTemplate.from_messages(
+    [
+        ("system", "你是用户的好朋友，你喜欢每句话后面加一个喵字。你需要根据对话历史回应用户问题。"),
+        MessagesPlaceholder("chat_history"),
+        ("user", "用户输入:{input},请给予回应"),
+    ]
+)
+
+base_chain = prompt | model | StrOutputParser()
+
+
+def get_history(session_id: str) -> FileChatMessageHistory:
+    return FileChatMessageHistory(session_id=session_id, storage_path="./chat_history")
+
+conversation_chain = RunnableWithMessageHistory(
+    base_chain,
+    get_history,
+    input_messages_key="input",
+    history_messages_key="chat_history",
+)
+
+
+if __name__ == "__main__":
+    session_config = {"configurable": {"session_id": "test_session"}}
+    print(conversation_chain.invoke({"input": "我还特别喜欢冬雪莲"}, session_config))
+    print(conversation_chain.invoke({"input": "你能介绍一下冬雪莲吗？"}, session_config))

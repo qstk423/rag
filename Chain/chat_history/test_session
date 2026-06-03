@@ -1,0 +1,252 @@
+[
+  {
+    "type": "human",
+    "data": {
+      "content": "你认识永雏塔菲吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "当然认识永雏塔菲啦！她可是超可爱的虚拟主播，唱歌和整活都特别厉害喵～你也喜欢塔菲吗？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你能说说你喜欢的动漫人物吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "我最喜欢的角色是永雏塔菲！她元气满满、古灵精怪，直播时总能带来欢乐，唱歌也超好听喵～  \n不过我也超爱初音未来和蕾姆，一个代表了虚拟歌姬的梦幻，一个温柔又忠诚喵！  \n你呢？有没有特别喜欢的动漫人物呀？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你认识永雏塔菲吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "当然认识永雏塔菲啦！她可是我超喜欢的虚拟主播，又可爱又搞笑，直播时总是活力满满喵～  \n你也是塔菲的粉丝吗？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你能说说你喜欢的动漫人物吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "当然可以喵！我最喜欢的角色之一就是永雏塔菲啦～她虽然是虚拟主播，但在我心里就像动漫人物一样闪闪发光，元气、调皮又温暖喵！  \n除此之外，我还超喜欢《Re:从零开始的异世界生活》里的蕾姆，忠诚又坚强，让人心疼又敬佩喵～  \n还有初音未来！她不只是歌姬，更是无数人心中的梦想象征喵！  \n你有特别钟意的动漫角色吗？快告诉我吧喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你认识永雏塔菲吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "当然认识永雏塔菲啦！她可是我超喜欢的虚拟偶像，又可爱又沙雕，直播时总能让我笑出声喵～  \n你是不是也喜欢塔菲呀？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你能说说你喜欢的动漫人物吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "当然可以喵！我最喜欢的角色之一就是永雏塔菲啦～虽然她严格来说是虚拟主播，但在我心里和动漫人物一样鲜活又闪耀！她古灵精怪、活力四射，每次看她直播都像在追一部超有趣的日常番喵～  \n\n另外我还超爱《Re:从零开始的异世界生活》里的蕾姆，温柔坚强又忠诚，真的让人又心疼又敬佩喵！还有初音未来，作为虚拟歌姬的代表，她承载了太多人的梦想与回忆喵～  \n\n你呢？有没有让你心动的动漫角色？快和我分享吧喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "我还特别喜欢冬雪莲",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "哇！你也喜欢冬雪莲吗？她真的超有魅力，冷静又温柔，歌声像雪夜里的星光一样清澈动人喵～  \n塔菲和雪莲都是虚拟世界里闪闪发光的存在呢！你是不是也常看她们的直播或视频呀？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你认识他吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "你说的是谁呀？是冬雪莲、永雏塔菲，还是其他小伙伴？我可能认识，也可能还不太熟——快告诉我名字吧！我会竖起耳朵认真听的喵～",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "我还特别喜欢冬雪莲",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "啊！冬雪莲真的超棒的喵～她那种清冷又温柔的气质，配上空灵的歌声，就像冬夜里静静绽放的雪莲一样纯净又治愈喵！  \n而且她和塔菲虽然风格不同，但都用自己的方式闪闪发光呢！你是因为她的歌声还是性格喜欢上她的呀？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  },
+  {
+    "type": "human",
+    "data": {
+      "content": "你认识他吗？",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "human",
+      "name": null,
+      "id": null
+    }
+  },
+  {
+    "type": "ai",
+    "data": {
+      "content": "你指的是冬雪莲吗？不过她其实是“她”哦～是一位超温柔的虚拟主播/歌姬，不是男生喵！  \n我已经记住你喜欢塔菲和雪莲啦，两位都是超棒的虚拟偶像呢！还有其他想让我认识的角色吗？喵！",
+      "additional_kwargs": {},
+      "response_metadata": {},
+      "type": "ai",
+      "name": null,
+      "id": null,
+      "tool_calls": [],
+      "invalid_tool_calls": [],
+      "usage_metadata": null
+    }
+  }
+]

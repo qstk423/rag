@@ -1,0 +1,33 @@
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.prompts import PromptTemplate
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.runnables import RunnableParallel
+str_parser = StrOutputParser()
+json_parser=JsonOutputParser()
+
+import os
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+
+model=ChatTongyi(model="qwen3-max")
+
+first_prompt = PromptTemplate.from_template(
+    "我的朋友名字是：{lastname},先搜集典故解析名字含义要200字左右,再取一个相似的名字封装到JSON格式返回给我"
+    "要求包含两个key:meaning存放解析含义,name存放相似名字,请严格遵守格式要求"
+    '{{"meaning":"解析含义","name":"相似名字"}}'
+)
+
+second_prompt = PromptTemplate.from_template(
+    "姓名{name},请帮我结合典故分析含义,并且再举一个相似的名字"
+)
+
+chain = (
+    first_prompt | model | json_parser |RunnableParallel(
+        direct_meaning = lambda x: x["meaning"],
+        extended_meaning={"name": lambda x : x["name"]} | second_prompt | model | str_parser
+    )
+)
+
+res=chain.invoke({"lastname":"曾立志"})
+print(res["direct_meaning"])
+print(res["extended_meaning"])
