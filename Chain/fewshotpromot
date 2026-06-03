@@ -1,0 +1,24 @@
+from langchain_core.prompts import FewShotPromptTemplate, PromptTemplate
+from langchain_community.llms.tongyi import Tongyi
+
+import os
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+
+example_template = PromptTemplate.from_template("单词: {word},反义词: {antonym}")
+
+example_data=[{"word": "大", "antonym": "小"}, {"word": "高", "antonym": "低"}]
+
+fewshot_prompt = FewShotPromptTemplate(
+    example_prompt=example_template,
+    examples=example_data,
+    prefix="基于给出的词语，提供它们的反义词。有如下例子：",
+    suffix="基于我给你的例子,{input_word}的反义词是什么？",
+    input_variables=["input_word"]
+)
+
+prompt_text = fewshot_prompt.invoke(input={"input_word": "快"}).to_string()
+print(prompt_text)
+
+
+model = Tongyi(model="qwen-max")
+print(model.invoke(input=prompt_text))

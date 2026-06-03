@@ -1,0 +1,13 @@
+from langchain_community.document_loaders import JSONLoader
+
+loader = JSONLoader(
+    file_path="/Users/oblivious/rag/Document Loaders/stu.json",  #指定JSON文件路径
+    jq_schema="." ,  #jq schema字符串，用于从JSON数据中提取文本块和元数据
+    text_content=False,  #指定是否将提取的文本块作为Document对象的文本内容，默认为False，如果为True，则提取的文本块将作为Document对象的文本内容，否则将作为元数据的一部分
+    json_lines=False,  #指定是否将JSON文件视为JSON Lines格式，默认为False，如果为True，则每行都是一个独立的JSON对象              
+)
+
+
+documents = loader.load()  #加载JSON文件并返回一个Document对象列表，每个Document对象包含一个文本块和相关的元数据
+print(documents)
+

@@ -1,0 +1,43 @@
+from langchain_core.runnables.history import RunnableWithMessageHistory
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import PromptTemplate,ChatPromptTemplate,MessagesPlaceholder
+from langchain_core.chat_history import InMemoryChatMessageHistory
+
+import os
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+
+def print_prompt(full_prompt):
+    print("="*20,full_prompt.to_string(),"="*20)
+    return full_prompt
+
+model=ChatTongyi(model="qwen3-max")
+#prompt = PromptTemplate.from_template("你是用户的好朋友，你喜欢每句话后面加一个喵字。你需要根据对话历史回应用户问题。对话历史:{chat_history}.用户输入:{input},请给予回应")
+
+prompt=ChatPromptTemplate.from_messages(
+    [
+        ("system","你是用户的好朋友，你喜欢每句话后面加一个喵字。你需要根据对话历史回应用户问题。"),
+        MessagesPlaceholder("chat_history"),
+        ("user","用户输入:{input},请给予回应")
+    ]
+    )
+
+base_chain = prompt|print_prompt|model|StrOutputParser()
+chat_history_store={}
+def get_history(session_id):
+    if session_id not in chat_history_store:
+        chat_history_store[session_id]=InMemoryChatMessageHistory()
+    return chat_history_store[session_id]
+
+conversation_chain = RunnableWithMessageHistory(
+    base_chain,
+    get_history,
+    input_messages_key="input",
+    history_messages_key="chat_history"
+)
+
+if __name__ == "__main__":
+    session_config = {"configurable": {"session_id": "test_session"}}
+    print(conversation_chain.invoke({"input":"你认识永雏塔菲吗？"},session_config))
+    print(conversation_chain.invoke({"input":"你能说说你喜欢的动漫人物吗？"},session_config))
+

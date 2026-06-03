@@ -1,0 +1,27 @@
+from langchain_core.prompts import ChatPromptTemplate,MessagesPlaceholder
+from langchain_community.chat_models.tongyi import ChatTongyi
+
+import os
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+
+chat_prompt_template=ChatPromptTemplate.from_messages(
+    [
+        ("system","你是一名边塞诗人可以写诗"),
+        MessagesPlaceholder("history"),
+        ("human","请再来一首唐诗"),
+    ]
+)
+
+history_data=[
+    ("human","你来做一首思乡的诗"),
+    ("ai","床前明月光，疑是地上霜。举头望明月，低头思故乡。"),
+    ("human","写得好，再来一首"),
+    ("ai","春眠不觉晓，处处闻啼鸟。夜来风雨声，花落知多少。")
+]
+
+promot_text=chat_prompt_template.invoke({"history":history_data}).to_string()
+print(promot_text)
+
+model = ChatTongyi(model="qwen3-max")
+res=model.invoke(promot_text)
+print(res.content)

@@ -1,0 +1,52 @@
+from langchain_core.vectorstores import InMemoryVectorStore
+from langchain_community.embeddings import DashScopeEmbeddings  # ✅ 官方唯一正确导入
+from langchain_community.chat_models import ChatTongyi  # ✅ 官方唯一正确导入
+from langchain_community.document_loaders import CSVLoader  # ✅ 正确的CSVLoader导入
+import os
+from dotenv import load_dotenv  # 推荐使用.env文件管理密钥
+
+# 加载.env文件中的环境变量（更安全，避免硬编码密钥）
+load_dotenv()
+
+# 从环境变量读取 DashScope API Key，并检查是否存在
+DASHSCOPE_API_KEY = os.getenv("DASHSCOPE_API_KEY")
+if not DASHSCOPE_API_KEY:
+    raise EnvironmentError("未设置环境变量 DASHSCOPE_API_KEY，请在 .env 中添加并重新运行")
+
+# 初始化嵌入模型（只初始化一次）
+embedding = DashScopeEmbeddings(
+    dashscope_api_key=DASHSCOPE_API_KEY,
+    model="text-embedding-v2",
+)
+
+# 初始化向量存储（使用上面已经配置好的embedding）
+vector_store = InMemoryVectorStore(
+    embedding=embedding
+)
+
+# 加载CSV文档
+loader = CSVLoader(
+    file_path="/Users/oblivious/rag/Vector/text.csv",
+    encoding="utf-8",
+    source_column="source",
+)
+
+documents = loader.load()
+print(f"成功加载 {len(documents)} 个文档")
+if len(documents) == 0:
+    raise SystemExit("未从 CSV 加载到任何文档，请检查文件路径或 CSV 格式")
+print("第一个文档内容：")
+print(documents[0])
+
+# 将文档添加到向量存储
+vector_store.add_documents(documents)
+print("文档已成功添加到向量存储")
+
+# 测试相似度搜索（可通过环境变量 TEST_QUERY 覆盖）
+query = os.getenv("TEST_QUERY", "示例查询：请替换为你的查询内容")
+results = vector_store.similarity_search(query, k=3)
+print(f"\n相似度搜索结果（前3条）：")
+for i, result in enumerate(results):
+    # 适应不同向量存储返回字段
+    content = getattr(result, 'page_content', None) or getattr(result, 'content', None) or str(result)
+    print(f"{i+1}. {content}")

@@ -1,0 +1,16 @@
+from langchain_community.document_loaders import PyPDFLoader
+
+loader = PyPDFLoader(
+    file_path="",
+    mode='page',  #指定加载模式，可以是'page'（按页加载,几页就有几个document）或'split'（按文本块加载一共就一个document）
+    password='password',  #如果PDF文件受密码保护，可以使用这个参数指定密码来解密文件
+)
+
+i=0
+for doc in loader.load():
+    print(doc)
+    i+=1
+    print("="*20, i)
+
+
+

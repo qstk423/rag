@@ -1,0 +1,9 @@
+from langchain_core.prompts import PromptTemplate,FewShotChatMessagePromptTemplate,ChatMessagePromptTemplate
+
+template=PromptTemplate.from_template("我的朋友是:{lastname},最喜欢做:{hobby}")
+
+res=template.format(lastname="ba",hobby="acv")
+print(res,type(res))
+
+res2=template.invoke({"lastname":"ab","hobby":"sing"})
+print(res2,type(res2))

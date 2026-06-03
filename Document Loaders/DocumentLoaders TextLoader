@@ -1,0 +1,22 @@
+from langchain_community.document_loaders import TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+loader=TextLoader(
+    "/Users/oblivious/rag/Document Loaders/text.txt",  #指定文本文件路径
+    encoding="utf-8"  #指定编码为utf-8
+)
+docs = loader.load()
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=500, #指定每个文本块的最大长度为500个字符
+    chunk_overlap=50, #指定文本块之间的重叠长度为50个字符
+    separators=["\n\n", "\n", " ", "","?","!",".",","], #指定文本分割的优先级，首先尝试以两个换行符分割，如果无法满足chunk_size，则尝试以一个换行符分割，依此类推
+    length_function=len #指定计算文本长度的函数为内置的len函数
+)
+
+split_docs = splitter.split_documents(docs) #将加载的文本分割成多个文本块，每个文本块的长度不超过chunk_size，并且文本块之间有chunk_overlap个字符的重叠
+print(len(split_docs)) #输出分割后的文本块数量
+for doc in split_docs:
+    print("="*20)
+    print(doc)
+    print("="*20)

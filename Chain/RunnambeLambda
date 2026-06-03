@@ -1,0 +1,26 @@
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts import PromptTemplate
+from langchain_community.chat_models.tongyi import ChatTongyi
+from langchain_core.runnables import RunnableLambda
+
+import os
+os.environ["DASHSCOPE_API_KEY"] = "sk-a9d861c322c549378e5fdffc16542f6a"
+
+model=ChatTongyi(model="qwen3-max")
+str_parser=StrOutputParser()
+
+first_promot=PromptTemplate.from_template(
+    "我朋友的名字是：{lastname},他刚生了个孩子,出生时间是:{time}，请帮我给孩子取个名字，不需要告诉其他信息."
+)
+
+second_prompt=PromptTemplate.from_template(
+    "名字是：{name},帮我解析一下他的含义"
+)
+
+
+my_func=RunnableLambda(lambda aimessage:{"name": aimessage.content})
+
+chain=first_promot|model|my_func|second_prompt|model|str_parser
+
+for chunk in chain.stream({"lastname":"谭远情","time":"2020年8月19日"}):
+    print(chunk,end="",flush=True)
