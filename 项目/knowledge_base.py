@@ -6,7 +6,7 @@ import config_data as config
 import hashlib
 from langchain_chroma import Chroma
 from langchain_community.embeddings import DashScopeEmbeddings
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_experimental.text_splitter import SemanticChunker
 from datetime import datetime
 
 
@@ -58,15 +58,22 @@ class KnowledgeBaseService(object):
             persist_directory=config.persist_directory,     # 数据库本地存储文件夹
         )     # 向量存储的实例 Chroma向量库对象
 
-        self.spliter = RecursiveCharacterTextSplitter(
-            chunk_size=config.chunk_size,       # 分割后的文本段最大长度
-            chunk_overlap=config.chunk_overlap,     # 连续文本段之间的字符重叠数量
-            separators=config.separators,       # 自然段落划分的符号
-            length_function=len,                # 使用Python自带的len函数做长度统计的依据
-        )     # 文本分割器的对象
+        self.spliter = SemanticChunker(
+            embeddings=DashScopeEmbeddings(model="text-embedding-v4"),
+            breakpoint_threshold_type="percentile",
+            min_chunk_size=200,
+            sentence_split_regex="(?<=[。！？.!?])\\s*",
+        )
 
     def upload_by_str(self, data: str, filename):
         """将传入的字符串，进行向量化，存入向量数据库中"""
+        normalized_text = "".join((data or "").split())
+        if len(normalized_text) < config.knowledge_min_content_chars:
+            raise ValueError(
+                f"有效内容至少需要 {config.knowledge_min_content_chars} 个字符，"
+                "请勿上传测试短句或空文档"
+            )
+
         # 先得到传入字符串的md5值
         md5_hex = get_string_md5(data)
 
@@ -74,7 +81,16 @@ class KnowledgeBaseService(object):
             return "[跳过]内容已经存在知识库中"
 
         if len(data) > config.max_split_char_number:
-            knowledge_chunks: list[str] = self.spliter.split_text(data)
+            try:
+                knowledge_chunks = self.spliter.split_text(data)
+            except Exception:
+                from langchain_text_splitters import RecursiveCharacterTextSplitter
+                fallback = RecursiveCharacterTextSplitter(
+                    chunk_size=config.chunk_size,
+                    chunk_overlap=config.chunk_overlap,
+                    separators=config.separators,
+                )
+                knowledge_chunks = fallback.split_text(data)
         else:
             knowledge_chunks = [data]
 
@@ -95,5 +111,3 @@ class KnowledgeBaseService(object):
         save_md5(md5_hex)
 
         return "[成功]内容已经成功载入向量库"
-
-

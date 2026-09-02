@@ -1,0 +1,47 @@
+# ====== 环境变量（包含 API Key，禁止提交） ======
+.env
+**/.env
+
+# ====== Python ======
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# ====== IDE ======
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ====== macOS ======
+.DS_Store
+
+# ====== 向量数据库快照（体积大） ======
+chroma_db/
+项目/chroma_db/
+chroma_db_backup_*/
+*.sqlite3
+
+# ====== md5 缓存 ======
+md5.txt
+md5.text
+md5_backup_*
+
+# ====== 运行报告 ======
+knowledge_rebuild_report_*.json
+
+# ====== 用户数据 ======
+chat_history/
+项目/chat_history/
+user_memory/
+项目/user_memory/
+
+# 用户认证数据
+项目/auth_users.json

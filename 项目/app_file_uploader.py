@@ -9,9 +9,19 @@ import time
 
 import streamlit as st
 from knowledge_base import KnowledgeBaseService
+from styles import CUSTOM_CSS
+
+
+# ========== 应用自定义样式 ==========
+st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 # 添加网页标题
-st.title("知识库更新服务")
+st.markdown("""
+<div style="animation: fadeInDown 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0;">
+    <div class="page-header">📂 知识库更新服务</div>
+    <hr class="custom-divider">
+</div>
+""", unsafe_allow_html=True)
 
 # file_uploader
 uploader_file = st.file_uploader(
@@ -31,17 +41,27 @@ if uploader_file is not None:
     file_type = uploader_file.type
     file_size = uploader_file.size / 1024    # KB
 
-    st.subheader(f"文件名：{file_name}")
-    st.write(f"格式：{file_type} | 大小：{file_size:.2f} KB")
+    st.markdown('<div class="info-card">', unsafe_allow_html=True)
+    st.markdown(f'<h3>📄 文件信息</h3>', unsafe_allow_html=True)
+    st.markdown(
+        f'<p><span class="info-label">文件名：</span>'
+        f'<span class="info-value">{file_name}</span></p>',
+        unsafe_allow_html=True
+    )
+    st.markdown(
+        f'<p><span class="info-label">格式：</span>'
+        f'<span class="info-value">{file_type}</span> '
+        f'<span style="margin: 0 12px; color: #c9a84c66;">|</span> '
+        f'<span class="info-label">大小：</span>'
+        f'<span class="info-value">{file_size:.2f} KB</span></p>',
+        unsafe_allow_html=True
+    )
+    st.markdown('</div>', unsafe_allow_html=True)
 
     # get_value -> bytes -> decode('utf-8')
     text = uploader_file.getvalue().decode("utf-8")
 
-    with st.spinner("载入知识库中。。。"):       # 在spinner内的代码执行过程中，会有一个转圈动画
+    with st.spinner("🔄 正在载入知识库..."):       # 在spinner内的代码执行过程中，会有一个转圈动画
         time.sleep(1)
         result = st.session_state["service"].upload_by_str(text, file_name)
-        st.write(result)
-
-
-
-
+        st.success(f"✅ {result}")

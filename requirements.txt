@@ -1,0 +1,12 @@
+streamlit>=1.40,<2
+langchain-core>=1.0,<2
+langchain-community>=0.4,<1
+langchain-chroma>=1.0,<2
+langchain-experimental>=0.4,<1
+langchain-text-splitters>=1.0,<2
+dashscope>=1.20,<2
+python-dotenv>=1.0,<2
+bcrypt>=4.0,<6
+requests>=2.31,<3
+pillow>=10,<13
+pydantic>=2.7,<3
